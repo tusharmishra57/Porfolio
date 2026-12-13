@@ -58,7 +58,7 @@ const projects = [
     description:
       "A personal knowledge platform that turns PDFs, text, web pages, YouTube transcripts, and notes into isolated, queryable Brains.",
     stack: ["PostgreSQL", "Redis", "BullMQ", "RAG"],
-    href: "https://github.com/tusharmishra57/TooBrain",
+    href: "https://too-brain-six.vercel.app/",
   },
   {
     index: "04",
