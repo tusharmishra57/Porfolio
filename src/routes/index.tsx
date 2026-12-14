@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
-  Download,
   Github,
   GraduationCap,
   Linkedin,
@@ -12,7 +11,8 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
-import developerCore from "@/assets/developer-core.png";
+import { TechCloud } from "@/components/tech-cloud";
+import { ResumePreview } from "@/components/resume-preview";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,14 +35,14 @@ export const Route = createFileRoute("/")({
   component: Portfolio,
 });
 
-const projects = [
+const mainProjects = [
   {
     index: "01",
-    name: "Gambit",
+    name: "TooBrain",
     description:
-      "A functional real-time chess platform with persistent WebSocket connections and a carefully designed multiplayer architecture.",
-    stack: ["WebSockets", "React", "Node.js"],
-    href: "https://github.com/tusharmishra57/gambit",
+      "A personal knowledge platform that turns PDFs, text, web pages, YouTube transcripts, and notes into isolated, queryable Brains.",
+    stack: ["PostgreSQL", "Redis", "BullMQ", "RAG"],
+    href: "https://too-brain-six.vercel.app",
   },
   {
     index: "02",
@@ -54,37 +54,42 @@ const projects = [
   },
   {
     index: "03",
-    name: "TooBrain",
-    description:
-      "A personal knowledge platform that turns PDFs, text, web pages, YouTube transcripts, and notes into isolated, queryable Brains.",
-    stack: ["PostgreSQL", "Redis", "BullMQ", "RAG"],
-    href: "https://too-brain-six.vercel.app/",
-  },
-  {
-    index: "04",
-    name: "Chat-RT",
-    description:
-      "A real-time chat application where people create rooms and communicate instantly through event-driven connections.",
-    stack: ["WebSockets", "Rooms", "Real time"],
-    href: "https://github.com/tusharmishra57/Chat-RT",
-  },
-  {
-    index: "05",
     name: "Legal Bail Prediction",
     description:
       "An AI system predicting bail outcomes for Indian cases through classical ML, zero-shot prompting, and retrieval-augmented generation.",
     stack: ["Legal-BERT", "LoRA", "FAISS", "RAG"],
     href: "https://github.com/tusharmishra57/Legal-Bail-Prediction-System",
   },
+];
+
+const experiments = [
   {
-    index: "06",
+    index: "01",
+    name: "Gambit",
+    description:
+      "A functional real-time chess platform with persistent WebSocket connections and a carefully designed multiplayer architecture.",
+    stack: ["WebSockets", "React", "Node.js"],
+    href: "https://github.com/tusharmishra57/gambit",
+  },
+  {
+    index: "02",
     name: "VOX",
     description:
       "A production-grade real-time AI voice assistant built around WebSockets, job queues, Redis Pub/Sub, and MongoDB.",
     stack: ["WebSockets", "Redis", "MongoDB", "AI"],
     href: "https://github.com/tusharmishra57/Real-Time-Voice-Chat",
   },
+  {
+    index: "03",
+    name: "Chat-RT",
+    description:
+      "A real-time chat application where people create rooms and communicate instantly through event-driven connections.",
+    stack: ["WebSockets", "Rooms", "Real time"],
+    href: "https://github.com/tusharmishra57/Chat-RT",
+  },
 ];
+
+type Project = (typeof mainProjects)[number];
 
 const skillGroups = [
   { title: "Languages", items: ["JavaScript", "TypeScript", "C++", "Python"] },
@@ -110,13 +115,7 @@ function Portfolio() {
             <a className="nav-link" href="#skills">Skills</a>
             <a className="nav-link" href="#contact">Contact</a>
           </div>
-          <a
-            className="button-secondary px-3.5 py-2 text-sm"
-            href="/TusharMishra_CV_forPortfolio.pdf"
-            download="TusharMishra_CV_forPortfolio.pdf"
-          >
-            Résumé <Download className="size-3.5" aria-hidden="true" />
-          </a>
+          <ResumePreview className="button-secondary px-3.5 py-2 text-sm" />
         </nav>
       </header>
 
@@ -148,32 +147,17 @@ function Portfolio() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-[610px] items-center justify-center lg:min-h-[590px]" aria-hidden="true">
-            <div className="code-card code-card-one"><span className="text-primary">const</span> ideas = <span className="text-accent">await</span> build();</div>
-            <div className="code-card code-card-two">ws.on(<span className="text-accent">&quot;connection&quot;</span>)</div>
-            <img src={developerCore} alt="" width={1200} height={1200} className="relative z-10 w-[92%] animate-float drop-shadow-[0_30px_65px_var(--image-shadow)]" />
-          </div>
+          <TechCloud />
         </div>
         <div className="absolute bottom-0 left-1/2 h-px w-[90%] max-w-7xl -translate-x-1/2 bg-gradient-line" />
       </section>
 
       <section id="work" className="section-shell">
-        <SectionHeading eyebrow="Selected work" title="Built for the real world." subtitle="Six projects exploring real-time communication, reliable backends, and practical artificial intelligence." />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <a key={project.name} href={project.href} target="_blank" rel="noreferrer" className="project-card group bg-card p-7 sm:p-8">
-              <div className="flex items-start justify-between">
-                <span className="font-mono text-xs text-muted-foreground">/{project.index}</span>
-                <ArrowUpRight className="size-5 text-muted-foreground transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
-              </div>
-              <h3 className="mt-9 font-display text-2xl font-bold">{project.name}</h3>
-              <p className="mt-3 min-h-24 text-sm leading-6 text-muted-foreground">{project.description}</p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {project.stack.map((item) => <span key={item} className="tech-tag">{item}</span>)}
-              </div>
-            </a>
-          ))}
-        </div>
+        <SectionHeading eyebrow="Selected work" title="Built for the real world." subtitle="Main projects in practical artificial intelligence and reliable backends, plus experiments in real-time communication." />
+        <ProjectGrid projects={mainProjects} />
+        <h3 className="mt-20 font-display text-2xl font-bold sm:text-3xl">Experiments</h3>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Smaller builds exploring real-time systems and voice.</p>
+        <ProjectGrid projects={experiments} />
       </section>
 
       <section id="experience" className="section-band">
@@ -197,7 +181,7 @@ function Portfolio() {
           </div>
           <div className="mt-12 flex items-start gap-4 border-t border-border pt-8">
             <div className="timeline-icon shrink-0"><GraduationCap className="size-5" /></div>
-            <div><p className="font-display text-lg font-bold">BTech in Computer Science Engineering</p><p className="mt-1 text-sm text-muted-foreground">2023—2027 · CGPA 6.79</p></div>
+            <div><p className="font-display text-lg font-bold">BTech in Computer Science Engineering</p><p className="mt-1 text-sm text-muted-foreground">2023—2027</p></div>
           </div>
         </div>
       </section>
@@ -238,4 +222,23 @@ function Portfolio() {
 
 function SectionHeading({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
   return <div className="max-w-3xl"><p className="font-mono text-xs font-semibold uppercase text-primary">{eyebrow}</p><h2 className="mt-4 font-display text-4xl font-extrabold sm:text-5xl">{title}</h2>{subtitle && <p className="mt-5 text-lg leading-8 text-muted-foreground">{subtitle}</p>}</div>;
+}
+function ProjectGrid({ projects }: { projects: Project[] }) {
+  return (
+    <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2 xl:grid-cols-3">
+      {projects.map((project) => (
+        <a key={project.name} href={project.href} target="_blank" rel="noreferrer" className="project-card group bg-card p-7 sm:p-8">
+          <div className="flex items-start justify-between">
+            <span className="font-mono text-xs text-muted-foreground">/{project.index}</span>
+            <ArrowUpRight className="size-5 text-muted-foreground transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
+          </div>
+          <h3 className="mt-9 font-display text-2xl font-bold">{project.name}</h3>
+          <p className="mt-3 min-h-24 text-sm leading-6 text-muted-foreground">{project.description}</p>
+          <div className="mt-7 flex flex-wrap gap-2">
+            {project.stack.map((item) => <span key={item} className="tech-tag">{item}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+  );
 }
